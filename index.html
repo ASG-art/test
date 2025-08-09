@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إيصال - نموذج واجهة مبدئي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">إ</div>
+      <div class="brand-text">
+        <div class="brand-title">إيصال</div>
+        <div class="brand-subtitle">منصة إصدار إيصالات إلكترونية</div>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <button id="btnExportKit" class="btn">تصدير النموذج النهائي</button>
+      <button id="btnAuth" class="link like-text">تسجيل دخول</button>
+      <button id="btnDashboard" class="link like-text is-hidden">لوحة التحكم</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- Auth Section -->
+    <section id="section-auth" class="section is-visible">
+      <div class="auth-card card">
+        <div class="tabs">
+          <button class="tab-link active" data-tab="login">تسجيل الدخول</button>
+          <button class="tab-link" data-tab="signup">إنشاء حساب</button>
+        </div>
+        <div class="tab-content is-visible" data-tab-panel="login">
+          <form id="loginForm" class="form-grid">
+            <label class="form-field">
+              <span>البريد الإلكتروني</span>
+              <input type="email" required placeholder="example@store.com" />
+            </label>
+            <label class="form-field">
+              <span>كلمة المرور</span>
+              <input type="password" required placeholder="••••••••" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">دخول</button>
+              <button type="button" class="btn text" data-switch="signup">مستخدم جديد؟ إنشاء حساب</button>
+            </div>
+          </form>
+        </div>
+        <div class="tab-content" data-tab-panel="signup">
+          <form id="signupForm" class="form-grid">
+            <label class="form-field">
+              <span>اسم المتجر</span>
+              <input type="text" required placeholder="مؤسسة المتجر النموذجي" />
+            </label>
+            <label class="form-field">
+              <span>البريد الإلكتروني</span>
+              <input type="email" required placeholder="owner@store.com" />
+            </label>
+            <label class="form-field">
+              <span>رقم الجوال</span>
+              <input type="tel" required placeholder="05xxxxxxxx" />
+            </label>
+            <label class="form-field">
+              <span>كلمة المرور</span>
+              <input type="password" required placeholder="••••••••" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">إنشاء حساب</button>
+              <button type="button" class="btn text" data-switch="login">لديك حساب؟ دخول</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="section-dashboard" class="section">
+      <div class="grid-3">
+        <div class="card action-card" data-open="issue">
+          <div class="card-icon">🧾</div>
+          <div class="card-title">إصدار إيصال</div>
+          <div class="card-desc">إنشاء إيصال جديد مع ضريبة أو بدون</div>
+        </div>
+        <div class="card action-card" data-open="history">
+          <div class="card-icon">📚</div>
+          <div class="card-title">سجل الإيصالات</div>
+          <div class="card-desc">عرض وطباعة الإيصالات السابقة</div>
+        </div>
+        <div class="card action-card" data-open="settings">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">الإعدادات</div>
+          <div class="card-desc">بيانات المتجر والضرائب والهوية المرئية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Issue Receipt Section -->
+    <section id="section-issue" class="section">
+      <div class="page-header">
+        <h2>إصدار إيصال</h2>
+        <div class="page-actions">
+          <button class="btn" data-back>رجوع</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <form id="issueForm" class="form-grid">
+          <fieldset class="fieldset">
+            <legend>بيانات المتجر</legend>
+            <label class="form-field">
+              <span>اسم المتجر</span>
+              <input id="storeName" type="text" placeholder="مؤسسة المتجر النموذجي" />
+            </label>
+            <label class="form-field">
+              <span>السجل التجاري / الرقم الضريبي</span>
+              <input id="storeVat" type="text" placeholder="1234567890" />
+            </label>
+            <label class="form-field">
+              <span>العنوان</span>
+              <input id="storeAddress" type="text" placeholder="الرياض، المملكة العربية السعودية" />
+            </label>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>البنود</legend>
+            <div id="itemsContainer" class="items">
+              <!-- Rows injected here -->
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn" id="btnAddItem">إضافة بند</button>
+            </div>
+            <label class="form-field">
+              <span>خصم (ر.س)</span>
+              <input id="discount" type="number" min="0" step="0.05" value="0" />
+            </label>
+            <label class="form-field checkbox">
+              <input id="isTaxed" type="checkbox" checked />
+              <span>تفعيل التوافق الضريبي (قيمة مضافة 15%)</span>
+            </label>
+            <label class="form-field checkbox">
+              <input id="isZatca" type="checkbox" />
+              <span>توافق ZATCA تجريبي (QR بنسق TLV تجريبي)</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>الدفع</legend>
+            <div class="form-row">
+              <label class="form-field">
+                <span>طريقة الدفع</span>
+                <select id="paymentMethod">
+                  <option value="cash">نقدًا</option>
+                  <option value="card">بطاقة</option>
+                  <option value="transfer">تحويل</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span>مرجع العملية (اختياري)</span>
+                <input id="paymentRef" type="text" placeholder="آخر 4 أرقام/مرجع" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>تفاصيل العميل (اختياري)</legend>
+            <div class="form-row">
+              <label class="form-field">
+                <span>اسم العميل</span>
+                <input id="customerName" type="text" placeholder="عميل" />
+              </label>
+              <label class="form-field">
+                <span>رقم الجوال</span>
+                <input id="customerPhone" type="tel" placeholder="05xxxxxxxx" />
+              </label>
+            </div>
+            <label class="form-field">
+              <span>ملاحظات</span>
+              <input id="notes" type="text" placeholder="شكرًا لتعاملكم معنا" />
+            </label>
+          </fieldset>
+
+          <div class="form-actions stick">
+            <button type="button" class="btn" id="btnPreview">معاينة الإيصال</button>
+            <button type="button" class="btn" id="btnShareWA">مشاركة واتساب</button>
+            <button type="button" class="btn" id="btnDownloadPNG">تنزيل PNG</button>
+            <button type="button" class="btn" id="btnDownloadPDF">تنزيل PDF</button>
+            <button type="submit" class="btn primary">إصدار وطباعة</button>
+          </div>
+        </form>
+
+        <aside class="preview card">
+          <div class="preview-header">
+            <h3>معاينة الإيصال</h3>
+            <div class="switcher">
+              <label class="form-field select small">
+                <span>نمط الطباعة</span>
+                <select id="printMode">
+                  <option value="receipt-80">طابعة 80mm</option>
+                  <option value="receipt-58">طابعة 58mm</option>
+                  <option value="a4">صفحة A4</option>
+                </select>
+              </label>
+              <button class="btn" id="btnDownloadHTML">تنزيل HTML مستقل</button>
+            </div>
+          </div>
+          <div id="receiptPreview" class="receipt receipt--pos-80">
+            <div class="receipt__header">
+              <div class="receipt__logo" id="logoText">إ</div>
+              <img id="logoImg" class="receipt__logo--img" alt="logo" style="display:none" />
+              <div class="receipt__title">إيصال</div>
+              <div id="receiptBadge" class="badge">غير ضريبي</div>
+              <div class="receipt__store">اسم المتجر</div>
+              <div class="receipt__meta">
+                <span id="previewNumber">رقم: —</span>
+                <span id="previewDate">تاريخ: —</span>
+                <span id="previewTime">وقت: —</span>
+              </div>
+            </div>
+            <div class="receipt__body">
+              <div class="line" id="customerLine" style="display:none">
+                <span>العميل</span>
+                <span id="previewCustomer">—</span>
+              </div>
+              <div id="previewItems"></div>
+              <div class="line" id="discountLine" style="display:none">
+                <span>خصم</span>
+                <span id="previewDiscount">—</span>
+              </div>
+              <div class="line">
+                <span>المجموع قبل الضريبة</span>
+                <span id="previewSubtotal">—</span>
+              </div>
+              <div class="line" id="taxLine">
+                <span>ضريبة القيمة المضافة (15%)</span>
+                <span id="previewTax">—</span>
+              </div>
+              <div class="line">
+                <span>طريقة الدفع</span>
+                <span id="previewPayment">—</span>
+              </div>
+              <div class="line" id="paymentRefLine" style="display:none">
+                <span>مرجع العملية</span>
+                <span id="previewPaymentRef">—</span>
+              </div>
+              <div class="line total">
+                <span>الإجمالي المستحق</span>
+                <span id="previewTotal">—</span>
+              </div>
+              <div class="divider"></div>
+              <div class="codes">
+                <svg id="barcode"></svg>
+                <div id="qrcode"></div>
+              </div>
+              <div class="small" id="previewNotes" style="display:none"></div>
+              <div class="small">قد لا يُعد هذا المستند فاتورة ضريبية إلا في حال تفعيل الخيار الضريبي</div>
+            </div>
+            <div class="receipt__footer">
+              <div id="previewAddress" class="small">—</div>
+              <div id="previewVat" class="small">—</div>
+              <div id="previewContact" class="small">—</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="section-history" class="section">
+      <div class="page-header">
+        <h2>سجل الإيصالات</h2>
+        <div class="page-actions">
+          <button class="btn" data-back>رجوع</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table">
+          <div class="table-row table-header">
+            <div>رقم</div>
+            <div>التاريخ</div>
+            <div>الوصف</div>
+            <div>الإجمالي</div>
+            <div>ضريبي</div>
+            <div>إجراءات</div>
+          </div>
+          <div id="historyRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="section-settings" class="section">
+      <div class="page-header">
+        <h2>الإعدادات</h2>
+        <div class="page-actions">
+          <button class="btn" data-back>رجوع</button>
+        </div>
+      </div>
+      <form id="settingsForm" class="card form-grid">
+        <label class="form-field">
+          <span>اسم المتجر</span>
+          <input id="cfgStoreName" type="text" placeholder="مؤسسة المتجر النموذجي" />
+        </label>
+        <label class="form-field">
+          <span>السجل التجاري / الرقم الضريبي</span>
+          <input id="cfgStoreVat" type="text" placeholder="1234567890" />
+        </label>
+        <label class="form-field">
+          <span>العنوان</span>
+          <input id="cfgStoreAddress" type="text" placeholder="الرياض، المملكة العربية السعودية" />
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            <span>هاتف المتجر</span>
+            <input id="cfgStorePhone" type="tel" placeholder="05xxxxxxxx" />
+          </label>
+          <label class="form-field">
+            <span>البريد الإلكتروني</span>
+            <input id="cfgStoreEmail" type="email" placeholder="store@email" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field">
+            <span>نسبة الضريبة %</span>
+            <input id="cfgTaxRate" type="number" step="0.5" min="0" value="15" />
+          </label>
+          <label class="form-field">
+            <span>هوية مرئية (نص مختصر للشعار)</span>
+            <input id="cfgLogoText" type="text" placeholder="إ" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field">
+            <span>شعار (صورة)</span>
+            <input id="cfgLogoFile" type="file" accept="image/*" />
+          </label>
+          <label class="form-field">
+            <span>حجم الطباعة الافتراضي</span>
+            <select id="cfgPrintMode">
+              <option value="receipt-80">طابعة 80mm</option>
+              <option value="receipt-58">طابعة 58mm</option>
+              <option value="a4">صفحة A4</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="form-field checkbox">
+            <input id="cfgDefaultTaxed" type="checkbox" />
+            <span>تفعيل الضريبة افتراضيًا</span>
+          </label>
+          <label class="form-field checkbox">
+            <input id="cfgDefaultZatca" type="checkbox" />
+            <span>تفعيل ZATCA افتراضيًا</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="btnClearLogo">إزالة الشعار</button>
+          <button type="submit" class="btn primary">حفظ</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>نموذج واجهة مبدئي — للاختبار فقط</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="backend.config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html> 

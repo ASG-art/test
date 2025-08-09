@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ereceipt-server
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    rootDir: server
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+      - key: CORS_ORIGINS
+        value: https://your-frontend-domain.com
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        value: Admin@123
+      - key: DATA_DIR
+        value: /opt/render/project/src/server/data
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/server/data
+      sizeGB: 1 
